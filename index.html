@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🥑 健康好食物可愛抽卡機 🍓</title>
+    <style>
+        /* 整體背景：清新嘅酪梨淺綠色 */
+        body {
+            font-family: "Comic Sans MS", "Chalkboard SE", "Heiti TC", sans-serif;
+            text-align: center;
+            background-color: #e8f5e9;
+            padding: 20px;
+            color: #2e7d32;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 30px; /* 超圓潤邊角 */
+            box-shadow: 0 10px 25px rgba(46, 125, 50, 0.15);
+            border: 4px dashed #a5d6a7; /* 綠色虛線外框 */
+            position: relative;
+        }
+
+        h1 { 
+            color: #1b5e20;
+            font-size: 26px;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            margin-bottom: 25px;
+            color: #66bb6a;
+            font-weight: bold;
+        }
+
+        /* 擺放卡片嘅盒子 */
+        .card-box {
+            width: 100%;
+            height: 380px;
+            border: 3px solid #c8e6c9;
+            margin: 20px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 20px;
+            overflow: hidden;
+            background-color: #f1f8e9; /* 淡淡的蔬菜湯底色 */
+            box-shadow: inset 0 4px 10px rgba(0,0,0,0.02);
+        }
+
+        /* 卡片上方嘅健康小標籤 */
+        .card-tag {
+            background-color: #81c784;
+            color: white;
+            padding: 4px 15px;
+            border-radius: 15px;
+            font-size: 14px;
+            margin-bottom: 12px;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .card-box img {
+            max-width: 85%;
+            max-height: 75%;
+            object-fit: contain;
+            border-radius: 18px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+            animation: foodPop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Q彈動畫 */
+        }
+
+        /* 未抽卡前嘅預設畫面 */
+        #placeholder {
+            font-size: 18px;
+            color: #81c784;
+            line-height: 1.6;
+        }
+
+        #placeholder::before {
+            content: '🥗'; /* 預設大沙律圖示 */
+            font-size: 60px;
+            display: block;
+            margin-bottom: 15px;
+            animation: bounce 2s infinite ease-in-out;
+        }
+
+        /* 抽卡按鈕：亮眼嘅草莓粉紅色，同綠色極之配襯 */
+        .btn {
+            background-color: #ff6b81;
+            color: white;
+            border: none;
+            padding: 16px 45px;
+            font-size: 20px;
+            border-radius: 50px; /* 膠囊狀圓角 */
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(255, 107, 129, 0.4);
+            transition: all 0.2s ease;
+            font-weight: bold;
+            border-bottom: 4px solid #ff4757; /* 營造立體感 */
+        }
+
+        .btn:hover {
+            background-color: #ff7f93;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(255, 107, 129, 0.5);
+        }
+
+        .btn:active {
+            transform: translateY(2px);
+            border-bottom: 0px solid #ff4757;
+            box-shadow: 0 2px 5px rgba(255, 107, 129, 0.4);
+        }
+
+        /* 蔬菜水果彈跳與Q彈動畫 */
+        @keyframes foodPop {
+            0% { opacity: 0; transform: scale(0.3) rotate(-10deg); }
+            50% { transform: scale(1.08) rotate(5deg); }
+            70% { transform: scale(0.95) rotate(-2deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🥑 飲食智叻星 🍓</h1>
+    <p class="subtitle">發揮你嘅實力！</p>
+    
+    <div class="card-box">
+        <p id="placeholder">撳下面<br>抽一張問題卡！</p>
+        
+        <div id="card-tag" class="card-tag" style="display: none;">
+            ✨是次問題：第 <span id="card-num">0</span> 題 ✨
+        </div>
+        
+        <img id="card-image" src="" alt="問題卡" style="display: none;">
+    </div>
+    
+    <button class="btn" onclick="drawCard()">撳我抽卡！ 🥕🍉</button>
+</div>
+
+<script>
+    function drawCard() {
+        // 隨機產生 1 至 30 嘅整數
+        const randomNumber = Math.floor(Math.random() * 30) + 1;
+        
+        const imgElement = document.getElementById('card-image');
+        const placeholder = document.getElementById('placeholder');
+        const cardTag = document.getElementById('card-tag');
+        const cardNumText = document.getElementById('card-num');
+        
+        // 先隱藏圖片同標籤（用嚟重置 Q 彈動畫）
+        imgElement.style.display = 'none';
+        cardTag.style.display = 'none';
+        
+        // 更改圖片路徑（對應你嘅 1.jpg 到 30.jpg）
+        imgElement.src = randomNumber + '.jpg'; 
+        
+        // 更新標籤入面嘅數字
+        cardNumText.innerText = randomNumber;
+        
+        // 顯示新結果
+        imgElement.style.display = 'block';
+        cardTag.style.display = 'inline-block';
+        placeholder.style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
